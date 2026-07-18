@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package nexus.v1;
+
+option go_package = "github.com/EpicLoader/New-Horizon-Project/services/nexus-api/proto/nexusv1";
+
+// RealtimeBus — pub/sub between gateway and rt shards (internal).
+service RealtimeBus {
+  rpc Publish(stream Envelope) returns (PublishAck);
+  rpc Subscribe(SubscribeRequest) returns (stream Envelope);
+}
+
+message SubscribeRequest {
+  repeated string space_ids = 1;
+  repeated string room_ids = 2;
+}
+
+message Envelope {
+  string room_id = 1;
+  int64 seq = 2;
+  string type = 3;
+  bytes payload = 4;
+  int64 created_at = 5;
+}
+
+message PublishAck { int64 published = 1; }

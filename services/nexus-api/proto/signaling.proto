@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package nexus.v1;
+
+option go_package = "github.com/EpicLoader/New-Horizon-Project/services/nexus-api/proto/nexusv1";
+
+// SignalingService — WebRTC negotiation & TURN credential minting (internal).
+service SignalingService {
+  rpc MintTurnCreds(TurnCredsRequest) returns (TurnCredsResponse);
+  rpc RelaySignal(stream SignalMessage) returns (stream SignalMessage);
+}
+
+message TurnCredsRequest { string user_id = 1; string session_id = 2; }
+message TurnCredsResponse {
+  string username = 1;
+  string credential = 2;
+  repeated IceServer ice_servers = 3;
+  int64 expires_at = 4;
+}
+
+message IceServer {
+  repeated string urls = 1;
+  string username = 2;
+  string credential = 3;
+}
+
+message SignalMessage {
+  string room_id = 1;
+  string from_user_id = 2;
+  string to_user_id = 3;
+  string type = 4; // offer | answer | candidate | bye
+  bytes sdp = 5;
+  string candidate = 6;
+}

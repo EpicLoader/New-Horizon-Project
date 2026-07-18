@@ -1,0 +1,27 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# build
+dist
+dist-ssr
+*.local
+
+# tauri
+src-tauri/target
+
+# editor
+.vscode
+.idea
+.DS_Store
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+tsconfig.tsbuildinfo
+*.tsbuildinfo
