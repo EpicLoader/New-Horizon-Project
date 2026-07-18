@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package nexus.v1;
+
+option go_package = "github.com/EpicLoader/New-Horizon-Project/services/nexus-api/proto/nexusv1";
+
+// AuthService — token verification & session management (internal, mTLS).
+service AuthService {
+  rpc VerifyToken(VerifyTokenRequest) returns (VerifyTokenResponse);
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse);
+  rpc RevokeSession(RevokeSessionRequest) returns (RevokeSessionResponse);
+}
+
+message VerifyTokenRequest { string access_token = 1; }
+message VerifyTokenResponse {
+  string user_id = 1;
+  string device_id = 2;
+  repeated string scopes = 3;
+  bool valid = 4;
+}
+
+message CreateSessionRequest {
+  string user_id = 1;
+  string device_id = 2;
+}
+message CreateSessionResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_at = 3;
+}
+
+message RevokeSessionRequest { string session_id = 1; }
+message RevokeSessionResponse { bool ok = 1; }

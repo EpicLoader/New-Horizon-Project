@@ -1,0 +1,11 @@
+{
+  "name": "@nexus/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared ESLint, TSConfig, and Tailwind preset for the Nexus monorepo.",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tailwind.preset.ts": "./tailwind.preset.ts"
+  }
+}

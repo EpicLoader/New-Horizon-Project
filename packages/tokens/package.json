@@ -1,0 +1,12 @@
+{
+  "name": "@nexus/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Nexus design tokens — shared across web and future native (docs/05-design-system.md).",
+  "main": "index.json",
+  "exports": {
+    ".": "./index.json",
+    "./accent": "./accent.json"
+  }
+}

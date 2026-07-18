@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Default Space accent (Aurora). Overridden at runtime per Space root. */
+    --space-accent: #6ea8ff;
+    --space-accent-soft: color-mix(in oklab, #6ea8ff 14%, transparent);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-void text-ink-primary font-sans antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  /* Numeric figures for counts / time */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom scrollbar that matches the calm aesthetic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--space-accent) 70%, transparent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-surface/55 backdrop-blur-glass;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0)
+    );
+  }
+
+  .glass-strong {
+    @apply border border-white/10 bg-surface/75 backdrop-blur-glass;
+  }
+
+  /* Hairline divider that catches light from the top edge */
+  .lit-edge {
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Soft radial space-light wash driven by the active Space accent */
+  .space-wash {
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        var(--space-accent-soft),
+        transparent 60%
+      ),
+      radial-gradient(80% 60% at 50% 120%, rgba(255, 255, 255, 0.03), transparent 70%);
+  }
+
+  .accent-text {
+    color: var(--space-accent);
+  }
+
+  .accent-ring {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--space-accent) 50%, transparent);
+  }
+
+  .draggable {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Respect reduced motion globally: disable breathing/pulse/ambient loops */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
